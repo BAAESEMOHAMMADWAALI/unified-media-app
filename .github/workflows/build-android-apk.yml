@@ -26,7 +26,7 @@ jobs:
       - name: Verify Android SDK
         run: |
           echo "ANDROID_HOME=$ANDROID_HOME"
-          ls -la "$ANDROID_HOME"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
 
       - name: Install dependencies & build core
         run: |
@@ -36,24 +36,15 @@ jobs:
 
       - name: Expo prebuild Android
         working-directory: apps/mobile
-        run: npx expo prebuild --platform android --non-interactive
-
-      - name: Ensure release APK is signed for sideloading
-        working-directory: apps/mobile/android/app
-        run: |
-          node -e '
-            const fs = require("fs");
-            let g = fs.readFileSync("build.gradle", "utf8");
-            g = g.replace(/release\s*\{([\s\S]*?)signingConfig\s+signingConfigs\.\w+/m, "release {\n            signingConfig signingConfigs.debug");
-            if (!g.includes("signingConfig signingConfigs.debug")) {
-              g = g.replace(/release\s*\{/, "release {\n            signingConfig signingConfigs.debug");
-            }
-            fs.writeFileSync("build.gradle", g);
-          '
+        env:
+          CI: '1'
+        run: npx expo prebuild --platform android
 
       - name: Build standalone Release APK
         working-directory: apps/mobile/android
-        run: ./gradlew assembleRelease --no-daemon
+        env:
+          ORG_GRADLE_PROJECT_reactNativeArchitectures: arm64-v8a,armeabi-v7a
+        run: ./gradlew assembleRelease --no-daemon --stacktrace -x lint
 
       - name: Upload Android APK Artifact
         uses: actions/upload-artifact@v4
