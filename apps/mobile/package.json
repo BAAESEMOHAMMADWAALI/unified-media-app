@@ -6,7 +6,8 @@
   "scripts": {
     "start": "expo start",
     "android": "expo run:android",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "ios": "expo run:ios"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.1.0",
@@ -15,7 +16,7 @@
     "expo-av": "~15.0.2",
     "expo-file-system": "~18.0.0",
     "react": "^18.3.1",
-    "react-native": "0.76.5",
+    "react-native": "0.76.9",
     "zustand": "^5.0.0"
   },
   "devDependencies": {
