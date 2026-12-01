@@ -42,6 +42,15 @@ jobs:
           npx expo prebuild --platform android
           echo "android.kotlinVersion=1.9.25" >> android/gradle.properties
           echo "kotlinVersion=1.9.25" >> android/gradle.properties
+          node -e '
+            const fs = require("fs");
+            let b = fs.readFileSync("android/build.gradle", "utf8");
+            b = b.replace(/1\.9\.24/g, "1.9.25");
+            if (!b.includes("kotlinVersion")) {
+              b = "ext { kotlinVersion = \"1.9.25\" }\n" + b;
+            }
+            fs.writeFileSync("android/build.gradle", b);
+          '
 
       - name: Build standalone Release APK
         working-directory: apps/mobile/android
