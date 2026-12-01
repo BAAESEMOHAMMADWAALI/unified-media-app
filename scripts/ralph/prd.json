@@ -1,0 +1,153 @@
+﻿{
+    "project":  "UnifiedMediaApp",
+    "branchName":  "ralph/unified-media-app",
+    "description":  "Cross-platform Android + PC media app combining Mihon (Manga, source-grouped search, 15 M3 themes) and Vega-App (Movies/Anime, video player, JS/TS extensions, custom download folder).",
+    "userStories":  [
+                        {
+                            "id":  "US-001",
+                            "title":  "Monorepo and shared TypeScript core setup",
+                            "description":  "As a developer, I need a TypeScript monorepo with packages/core, apps/desktop, and apps/mobile so state, themes, search, and extension contracts are shared.",
+                            "acceptanceCriteria":  [
+                                                       "Monorepo initialized with packages/core, apps/desktop, and apps/mobile",
+                                                       "Shared types for MediaType (\u0027movie\u0027 | \u0027anime\u0027 | \u0027manga\u0027), MediaItem, SourceExtension, SearchResultGroup, ThemeId, and AppSettings",
+                                                       "Typecheck passes"
+                                                   ],
+                            "priority":  1,
+                            "passes":  true,
+                            "notes":  ""
+                        },
+                        {
+                            "id":  "US-002",
+                            "title":  "Top-left mode switcher and adaptive navigation shell",
+                            "description":  "As a user, I want a top-left mode switcher (Movies | Anime | Manga) so the entire navigation and screens adapt to the selected media type.",
+                            "acceptanceCriteria":  [
+                                                       "Persistent top-left mode switcher displays active mode (Movies, Anime, Manga)",
+                                                       "Switching mode updates navigation tabs/rail, Home, Browse/Extensions, and Library context",
+                                                       "Sidebar/rail layout on PC and bottom tabs + top-left switcher on mobile",
+                                                       "Typecheck passes",
+                                                       "Verify in browser using dev-browser skill"
+                                                   ],
+                            "priority":  2,
+                            "passes":  true,
+                            "notes":  ""
+                        },
+                        {
+                            "id":  "US-003",
+                            "title":  "Mihon 15 Material 3 themes and AMOLED mode",
+                            "description":  "As a user, I want to choose from Mihon\u0027s 15 color themes and Light/Dark/AMOLED modes to customize the UI.",
+                            "acceptanceCriteria":  [
+                                                       "All 15 Mihon themes implemented: Tachiyomi, MidnightDusk, TokyoNight, Nord, Catppuccin, Lavender, GreenApple, Strawberry, Tako, TealTurquoise, TidalWave, YinYang, Yotsuba, Monochrome, Monet",
+                                                       "Light, Dark, System, and Pure Black (AMOLED) toggles work and persist",
+                                                       "Typecheck passes",
+                                                       "Verify in browser using dev-browser skill"
+                                                   ],
+                            "priority":  3,
+                            "passes":  true,
+                            "notes":  ""
+                        },
+                        {
+                            "id":  "US-004",
+                            "title":  "Custom local download folder picker and storage manager",
+                            "description":  "As a user, I want to pick a custom local download folder on PC and Android so media is saved to my chosen directory.",
+                            "acceptanceCriteria":  [
+                                                       "Settings \u003e Downloads \u0026 Storage includes Download Location picker",
+                                                       "PC uses native folder dialog; Android uses SAF/URI permission adapter",
+                                                       "Supports subfolders Movies/, Anime/, Manga/ and displays disk usage",
+                                                       "Typecheck passes"
+                                                   ],
+                            "priority":  4,
+                            "passes":  true,
+                            "notes":  ""
+                        },
+                        {
+                            "id":  "US-005",
+                            "title":  "Extensions manager UI and Phase 1 sample extensions",
+                            "description":  "As a user, I want an Extensions screen to manage, enable/disable, pin, and reorder extensions per media type.",
+                            "acceptanceCriteria":  [
+                                                       "Extensions screen filters by active mode or All",
+                                                       "Supports repo URLs, enable/disable toggle, pin, and priority reorder",
+                                                       "Includes 6 Phase 1 sample extensions (2 Movies, 2 Anime, 2 Manga) with mock catalogs",
+                                                       "Typecheck passes",
+                                                       "Verify in browser using dev-browser skill"
+                                                   ],
+                            "priority":  5,
+                            "passes":  true,
+                            "notes":  ""
+                        },
+                        {
+                            "id":  "US-006",
+                            "title":  "Mihon-style source-grouped search with mode isolation and All-3 toggle",
+                            "description":  "As a user, I want Mihon-style source-grouped search that isolates results to the current mode by default, with an option to search all 3 modes together.",
+                            "acceptanceCriteria":  [
+                                                       "Search scope pills: Current Mode (default) and All (Movies + Anime + Manga)",
+                                                       "Current Mode strictly excludes other media types",
+                                                       "All scope shows results across all 3 with MOVIE/ANIME/MANGA badges",
+                                                       "Results grouped by source in horizontal carousels with In Library badge and hide-empty toggle",
+                                                       "Typecheck passes",
+                                                       "Verify in browser using dev-browser skill"
+                                                   ],
+                            "priority":  6,
+                            "passes":  true,
+                            "notes":  ""
+                        },
+                        {
+                            "id":  "US-007",
+                            "title":  "Vega-style Movies and Anime Home, Info page, and Video Player",
+                            "description":  "As a user, I want a full Movie and Anime experience with hero banners, carousels, episode/quality info pages, and a video player.",
+                            "acceptanceCriteria":  [
+                                                       "Home screen renders hero banner and horizontal carousels from enabled Movie/Anime extensions",
+                                                       "Info page shows backdrop, synopsis, seasons/episodes, quality selector, Download and Library buttons",
+                                                       "Video Player supports play/pause, seek, speed, subtitles/audio tracks, and fullscreen",
+                                                       "Typecheck passes",
+                                                       "Verify in browser using dev-browser skill"
+                                                   ],
+                            "priority":  7,
+                            "passes":  true,
+                            "notes":  ""
+                        },
+                        {
+                            "id":  "US-008",
+                            "title":  "Mihon-style Manga Library, Info page, and Reader",
+                            "description":  "As a user, I want a full Manga experience with library categories, chapter lists, and Paged/Webtoon reader modes.",
+                            "acceptanceCriteria":  [
+                                                       "Manga Library supports categories, unread/downloaded badges, and sort/filter",
+                                                       "Manga Info page shows cover, metadata, chapter list, and Continue Reading FAB",
+                                                       "Reader supports Paged (LTR/RTL) and Webtoon (Long-strip) modes with zoom and page counter",
+                                                       "Typecheck passes",
+                                                       "Verify in browser using dev-browser skill"
+                                                   ],
+                            "priority":  8,
+                            "passes":  true,
+                            "notes":  ""
+                        },
+                        {
+                            "id":  "US-009",
+                            "title":  "Unified searchable Settings and JSON Backup/Restore",
+                            "description":  "As a user, I want all Mihon and Vega settings combined in one searchable Settings screen with backup/restore.",
+                            "acceptanceCriteria":  [
+                                                       "Settings sections: Appearance, Library, Reader, Player \u0026 Subtitles, Downloads \u0026 Storage, Extensions, Tracking, Data \u0026 Backup, Security, About",
+                                                       "Search bar filters settings across all sections",
+                                                       "Export/Import JSON backup restores library, categories, themes, and repos",
+                                                       "Typecheck passes"
+                                                   ],
+                            "priority":  9,
+                            "passes":  true,
+                            "notes":  ""
+                        },
+                        {
+                            "id":  "US-010",
+                            "title":  "Phase 2 Unified Sandboxed JS/TS Plugin Runtime",
+                            "description":  "As a user, I want a sandboxed JS/TS plugin runtime so live Movie, Anime, and Manga extensions run identically on Android and PC.",
+                            "acceptanceCriteria":  [
+                                                       "Sandboxed JS/TS plugin runner implementing MovieProvider, AnimeProvider, and MangaProvider contracts",
+                                                       "Dynamic manifest repo fetcher and installer",
+                                                       "Existing Search, Home, Info, Reader, Player, and Downloads work with live plugins",
+                                                       "Typecheck passes",
+                                                       "Tests pass"
+                                                   ],
+                            "priority":  10,
+                            "passes":  true,
+                            "notes":  ""
+                        }
+                    ]
+}
